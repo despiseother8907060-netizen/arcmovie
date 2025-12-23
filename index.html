@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCmovie - Современный каталог фильмов</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="parallax-bg"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="site-title">
+                <span class="arc">ARC</span><span class="movie">movie</span>
+            </h1>
+            <p class="site-subtitle">Откройте мир кино заново</p>
+        </header>
+
+        <div class="genre-filter">
+            <button class="genre-toggle">
+                <i class="fas fa-filter"></i>
+                Жанры
+            </button>
+            <div class="genre-dropdown">
+                <button class="genre-btn active" data-genre="all">Все</button>
+                <!-- Остальные жанры будут добавлены через JS -->
+            </div>
+        </div>
+
+        <section class="movie-strip">
+            <button class="carousel-btn prev-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="movie-carousel">
+                <!-- Карточки будут добавлены через JavaScript -->
+            </div>
+
+            <button class="carousel-btn next-btn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-indicator">
+                <!-- Индикаторы будут добавлены через JS -->
+            </div>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <i class="fas fa-film"></i>
+                <span class="stat-number" id="total-movies">19</span>
+                <span class="stat-label">Фильмов</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-tags"></i>
+                <span class="stat-number" id="total-genres">14</span>
+                <span class="stat-label">Жанров</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <span class="stat-number">95+</span>
+                <span class="stat-label">Актеров</span>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="#" class="social-link" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link" title="Telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="#" class="social-link" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link" title="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+        </div>
+
+        <!-- Страница с деталями фильма -->
+        <div class="movie-detail">
+            <button class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Назад к каталогу
+            </button>
+
+            <div class="movie-header">
+                <!-- Левая колонка: постер + жанры -->
+                <div class="left-column">
+                    <img src="" alt="Постер фильма" class="movie-detail-poster">
+
+                    <div class="genres-section">
+                        <h3 class="genres-title">
+                            <i class="fas fa-tags"></i>
+                            Жанры
+                        </h3>
+                        <div class="genres-list">
+                            <!-- Жанры будут добавлены через JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка -->
+                <div class="movie-info">
+                    <h2 class="movie-detail-title"></h2>
+                    <p class="movie-description"></p>
+
+                    <div class="trailer-section">
+                        <h3 class="trailer-title">
+                            <i class="fas fa-play-circle"></i>
+                            Трейлер
+                        </h3>
+
+                        <div class="quality-selector">
+                            <!-- кнопки качеств будут добавлены через JS -->
+                        </div>
+
+                        <div class="trailer-container">
+                            <video class="trailer-video" controls></video>
+
+                            <iframe class="trailer-iframe"
+                                    frameborder="0"
+                                    allowfullscreen
+                                    style="display: none">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cast-section">
+                <h3 class="cast-title">
+                    <i class="fas fa-users"></i>
+                    Актерский состав
+                </h3>
+                <div class="cast-list">
+                    <!-- Актеры будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/scripts.js"></script>
+    <script>
+        // Дополнительные улучшения
+        document.addEventListener('DOMContentLoaded', function() {
+            // Плавное появление элементов при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Наблюдаем за карточками
+            document.querySelectorAll('.movie-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Обновляем статистику
+            const totalGenres = new Set();
+            movies.forEach(movie => {
+                movie.genres.forEach(genre => totalGenres.add(genre));
+            });
+
+            document.getElementById('total-genres').textContent = totalGenres.size;
+            document.getElementById('total-movies').textContent = movies.length;
+        });
+    </script>
+    <div id="actor-tooltip" class="actor-tooltip"></div>
+</body>
+</html>
